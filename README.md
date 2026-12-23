@@ -53,6 +53,10 @@ The result must be an array containing one entry for each of the 20 IDs. For exa
 
 These controls are exercised in [test_check.py](test_check.py). They are simulated outputs, not measurements of an AI model. This public exercise is reproducible and unsuitable for blind scoring because its expected answers can be inferred from the IDs.
 
+## Dependency security review
+
+[Does CVE-2024-26130 affect this project?](docs/advisories/CVE-2024-26130/README.md) The review compares the dependency pin, installed version and saved run. It includes an offline recheck, seven tests and a machine-readable OpenVEX statement.
+
 ## Scope and provenance
 
 [Public test data](vectors.json) comes from [RFC 8032, section 7.1](https://www.rfc-editor.org/rfc/rfc8032#section-7.1), by S. Josefsson and I. Liusvaara. Only public keys, messages and signatures are included. The additional controls change one input at a time.
