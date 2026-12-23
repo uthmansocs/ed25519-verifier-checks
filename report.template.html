@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Ed25519 • Verification report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#142c39;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1030px;margin:auto;padding:0 24px}header{background:#112c3a;color:white;padding:26px 0 34px}
+nav,.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+nav,small,.label,th{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+nav{color:#83e9ca;border-bottom:1px solid #3c5863;padding-bottom:16px}h1{font-size:clamp(29px,5vw,43px);letter-spacing:-.045em;margin:24px 0 5px;line-height:1.18}
+p{margin:5px 0}header p{max-width:650px;color:#c5d9e1}section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+article,.panel{border:1px solid #d5dfe3;border-radius:12px;background:white;overflow:hidden}article{padding:16px 20px}
+strong{display:block;font-size:30px;letter-spacing:-.04em}small{color:#496470}article span{font-size:13px;color:#486270}
+button{font:inherit;font-weight:600;border:0;border-radius:7px;cursor:pointer;background:#006456;color:white;padding:10px 16px}
+button:hover{background:#074d43}button:disabled{opacity:.65}button:focus-visible{outline:3px solid #f0983d;outline-offset:2px}
+.line{padding:18px 20px}h2{font-size:19px;letter-spacing:-.02em;margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}
+td,th{padding:9px 20px;border-top:1px solid #e4ebef}th{background:#edf3f5;color:#3a5664}
+td:first-child{font-family:monospace}tr:nth-child(4n+1) td{border-top-color:#9cb3bd}
+.ok{color:#006456;font-weight:600}.bad{color:#ae3030;font-weight:700;background:#fff0eb}
+footer,#note{font-size:14px;color:#486270}footer{padding:18px 0 40px}#note{margin:0;padding:0 20px 16px}
+a{color:#006456}.scroll{overflow:auto}summary{cursor:pointer;font-weight:600}details{margin:18px 0}
+@media(max-width:650px){main,header>div{padding:0 14px}section{grid-template-columns:1fr;gap:6px;margin:14px 0}
+article{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px}
+article span{width:100%}strong{font-size:21px}td,th{padding:9px 10px}.line{padding:14px}#note{padding:0 14px 14px}}
+</style>
+<header><div><nav>Signature verification <span>RFC 8032 &nbsp; / &nbsp; § 7.1</span></nav>
+<h1>Ed25519 verification report</h1><p>Five published signatures and fifteen negative controls. Each result is compared with its expected verdict.</p></div></header>
+<main>
+<section>
+<article><small>Python</small><strong id="py"></strong><span id="pyinfo"></span></article>
+<article><small>Node.js</small><strong id="js"></strong><span id="nodeinfo"></span></article>
+<article><small>Browser</small><strong id="web">Ready</strong><span>Live Web Crypto check</span></article>
+</section>
+<div class="panel"><div class="line"><h2>Results by test case</h2><button id="run">Run in this browser</button></div>
+<p id="note" role="status">Python and Node.js are recorded results. Browser checks run locally using public data.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Case results"><table>
+<thead><tr><th>RFC test</th><th>Input</th><th>Expected</th><th>Python</th><th>Node.js</th><th>Browser</th></tr></thead>
+<tbody id="body"></tbody></table></div></div>
+<details><summary>How to read the checks</summary>
+<p>Each original signature should verify. The other cases change exactly one input. A correct rejection counts as a match. A missing verdict or runtime error never counts as a rejection.</p>
+<p>TEST 1024 is the RFC label for a 1,023-byte message. TEST SHA(abc) uses the 64 bytes printed in the RFC as the message.</p></details>
+<footer>Source &nbsp; <a href="https://www.rfc-editor.org/rfc/rfc8032#section-7.1">RFC 8032, section 7.1</a> · Functional verification only. These checks cannot certify a library or establish general security.</footer></main>
+<script>
+const {cases, versions} = /*DATA*/null;
+const get = id => document.getElementById(id);
+const labels = {original:'Original',message:'Appended byte',signature:'Changed signature',key:'Different key'};
+const count = key => cases.filter(c=>c[key]===c.expected).length+' / '+cases.length;
+function render(){
+  get('body').replaceChildren();
+  for(const c of cases){
+    const row = get('body').insertRow();
+    const [id,kind] = c.id.split('/');
+    row.insertCell().textContent=id;
+    row.insertCell().textContent=labels[kind];
+    for(const k of ['expected','python','node','web']){
+      const cell=row.insertCell(), value=c[k];
+      cell.textContent = value===undefined?'—':value?'Accept':'Reject';
+      if(k!=='expected' && value!==undefined){
+        cell.className=value===c.expected?'ok':'bad';
+        if(value!==c.expected)cell.textContent+=' !';
+      }
+    }
+  }
+}
+get('py').textContent=count('python');
+get('js').textContent=count('node');
+get('pyinfo').textContent=versions.python+' · cryptography '+versions.cryptography;
+get('nodeinfo').textContent=versions.node+' · OpenSSL '+versions.node_openssl;
+render();
+const bytes=hex=>Uint8Array.from(hex.match(/../g) || [], s=>parseInt(s,16));
+get('run').onclick=async()=>{
+  get('run').disabled=true;
+  get('web').textContent='Running…';
+  cases.forEach(c=>delete c.web);
+  render();
+  try{
+    const results=[];
+    for(const c of cases){
+      const key=await crypto.subtle.importKey('raw',bytes(c.key),'Ed25519',false,['verify']);
+      results.push(await crypto.subtle.verify('Ed25519',key,bytes(c.signature),bytes(c.message)));
+    }
+    cases.forEach((c,i)=>{c.web=results[i]});
+    get('web').textContent=count('web');
+    get('note').textContent=cases.every(c=>c.web===c.expected)?'Browser run complete. All expected verdicts matched.':'Browser run complete. Review the cells marked !';
+    render();
+  }catch(e){
+    get('web').textContent='Incomplete';
+    get('note').textContent='Browser check unavailable ('+e.name+'). Try a browser with Ed25519 Web Crypto support in a secure context.';
+  }finally{ get('run').disabled=false; }
+};
+</script></html>

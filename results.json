@@ -1,0 +1,179 @@
+{
+  "versions": {
+    "python": "3.12.16",
+    "cryptography": "50.0.0",
+    "node": "v24.24.0",
+    "node_openssl": "3.5.10"
+  },
+  "results": {
+    "python": [
+      {
+        "id": "1/original",
+        "valid": true
+      },
+      {
+        "id": "1/message",
+        "valid": false
+      },
+      {
+        "id": "1/signature",
+        "valid": false
+      },
+      {
+        "id": "1/key",
+        "valid": false
+      },
+      {
+        "id": "2/original",
+        "valid": true
+      },
+      {
+        "id": "2/message",
+        "valid": false
+      },
+      {
+        "id": "2/signature",
+        "valid": false
+      },
+      {
+        "id": "2/key",
+        "valid": false
+      },
+      {
+        "id": "3/original",
+        "valid": true
+      },
+      {
+        "id": "3/message",
+        "valid": false
+      },
+      {
+        "id": "3/signature",
+        "valid": false
+      },
+      {
+        "id": "3/key",
+        "valid": false
+      },
+      {
+        "id": "1024/original",
+        "valid": true
+      },
+      {
+        "id": "1024/message",
+        "valid": false
+      },
+      {
+        "id": "1024/signature",
+        "valid": false
+      },
+      {
+        "id": "1024/key",
+        "valid": false
+      },
+      {
+        "id": "SHA(abc)/original",
+        "valid": true
+      },
+      {
+        "id": "SHA(abc)/message",
+        "valid": false
+      },
+      {
+        "id": "SHA(abc)/signature",
+        "valid": false
+      },
+      {
+        "id": "SHA(abc)/key",
+        "valid": false
+      }
+    ],
+    "node": [
+      {
+        "id": "1/original",
+        "valid": true
+      },
+      {
+        "id": "1/message",
+        "valid": false
+      },
+      {
+        "id": "1/signature",
+        "valid": false
+      },
+      {
+        "id": "1/key",
+        "valid": false
+      },
+      {
+        "id": "2/original",
+        "valid": true
+      },
+      {
+        "id": "2/message",
+        "valid": false
+      },
+      {
+        "id": "2/signature",
+        "valid": false
+      },
+      {
+        "id": "2/key",
+        "valid": false
+      },
+      {
+        "id": "3/original",
+        "valid": true
+      },
+      {
+        "id": "3/message",
+        "valid": false
+      },
+      {
+        "id": "3/signature",
+        "valid": false
+      },
+      {
+        "id": "3/key",
+        "valid": false
+      },
+      {
+        "id": "1024/original",
+        "valid": true
+      },
+      {
+        "id": "1024/message",
+        "valid": false
+      },
+      {
+        "id": "1024/signature",
+        "valid": false
+      },
+      {
+        "id": "1024/key",
+        "valid": false
+      },
+      {
+        "id": "SHA(abc)/original",
+        "valid": true
+      },
+      {
+        "id": "SHA(abc)/message",
+        "valid": false
+      },
+      {
+        "id": "SHA(abc)/signature",
+        "valid": false
+      },
+      {
+        "id": "SHA(abc)/key",
+        "valid": false
+      }
+    ]
+  },
+  "mismatches": {
+    "python": [],
+    "node": []
+  },
+  "passed": true
+}
